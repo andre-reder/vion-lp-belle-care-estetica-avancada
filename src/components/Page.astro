@@ -1,0 +1,112 @@
+---
+import SmoothScroll from './SmoothScroll.tsx';
+import ScrollProgress from './ScrollProgress.tsx';
+import CustomCursor from './CustomCursor.tsx';
+import Navbar from './Navbar.tsx';
+import ConceptBanner from './ConceptBanner.tsx';
+import Hero from './Hero.tsx';
+import Manifesto from './Manifesto.tsx';
+import Services from './Services.tsx';
+import Differentials from './Differentials.tsx';
+import Process from './Process.tsx';
+import Experience from './Experience.tsx';
+import Testimonials from './Testimonials.tsx';
+import FAQ from './FAQ.tsx';
+import Contact from './Contact.tsx';
+import Footer from './Footer.tsx';
+---
+
+<SmoothScroll client:load />
+<ScrollProgress client:load />
+<CustomCursor client:load />
+
+<Navbar client:load />
+<main id="conteudo">
+  <Hero client:load />
+  <Manifesto client:visible />
+  <Services client:visible />
+  <Differentials client:visible />
+  <Process client:visible />
+  <Experience client:visible />
+  <Testimonials client:visible />
+  <FAQ client:visible />
+  <Contact client:visible />
+</main>
+<Footer client:visible />
+<ConceptBanner client:load />
+
+<style is:global>
+  :root {
+    --color-canvas: #0E0D0B;
+    --color-surface: #16140F;
+    --color-surface-elevated: #1E1B14;
+    --color-text: #F2EDE4;
+    --color-text-muted: #A89F92;
+    --color-border: #2A2620;
+    --color-accent: #D4A574;
+    --color-accent-soft: #B8956A;
+    --color-secondary: #C9876A;
+    --color-glow: rgba(212, 165, 116, 0.16);
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-detail: 'Sora', system-ui, sans-serif;
+  }
+
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    padding-top: 0 !important;
+    background-color: var(--color-canvas);
+    color: var(--color-text);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #1A130A;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2620;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3A3528;
+  }
+
+  /* Hide native cursor only when custom cursor is active (desktop, fine pointer) */
+  @media (pointer: fine) {
+    body.custom-cursor-active,
+    body.custom-cursor-active * {
+      cursor: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600&display=swap"
+/>
